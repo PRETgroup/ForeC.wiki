@@ -12,7 +12,8 @@
 
 # Middle-end
 1. Merge CFG nodes to simplify CFG, which reduces overall analysis time
-   * Determine whether memory accesses are to local or global memories. Infer from second memory operand being `r0`. 
+   * Determine whether memory accesses are to local or global memories. Infer from second memory operand being `r0` or 
+     a load or store follows from the instruction sequence `[imm, add*, (sw|lw)*]`. 
      Pointers to pointers to memory cannot be resolved properly
    * Nodes with local accesses can be merged without loss in precision
    * Nodes with global accesses can only be merged with loss in precision. Each global access could be reached from 
