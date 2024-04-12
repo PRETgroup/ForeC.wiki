@@ -48,7 +48,7 @@ to the C-compiler.
 2. Generate core and par-specific scheduling routines for global tick synchronisation, `par` 
    execution, `par` termination, combining of shared variables, and checking of `abort` conditions.
    Works on unique `par` IDs and busy waiting on status variables, updated atomically.
-   ASM comments are used to demarcate the scheduling routines for analysis
+   C and ASM comments are used to demarcate the scheduling routines for analysis
 3. Generate C-code for each thread body by walking their AST. Insert C-code for copying shared variables, but 
    only for threads that possibly write to the shared variables. From the original thread body, regenerate the 
    existing C statements and expand the ForeC statements into C-code. The `par` and `pause` statements and their 
