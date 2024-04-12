@@ -1,3 +1,9 @@
+The ForeC compiler is focussed on generating C-code that is amenable to static timing analysis.
+The static thread schedule of a ForeC program is based on a total ordering of its threads.
+Each type of scheduling routine follows a general template, which is not optimised for 
+specific thread-to-core allocation or execution scenarios. The optimisation of C-code is left 
+to the C-compiler.
+
 # Front-end
 1. Lexical analysis and tokenisation using `Flex`
 2. Construction of abstract syntax tree (AST) of ForeC source program and header file using `Bison`
@@ -41,9 +47,10 @@
      the parent thread and `par` routines are reinstated
 2. Generate core and par-specific scheduling routines for global tick synchronisation, `par` 
    execution, `par` termination, combining of shared variables, and checking of `abort` conditions.
-   Works on unique `par` IDs and busy waiting on status variables, updated atomically
+   Works on unique `par` IDs and busy waiting on status variables, updated atomically.
+   ASM comments are used to demarcate the scheduling routines for analysis
 3. Generate C-code for each thread body by walking their AST. Insert C-code for copying shared variables, but 
    only for threads that possibly write to the shared variables. From the original thread body, regenerate the 
    existing C statements and expand the ForeC statements into C-code. The `par` and `pause` statements and their 
-   corresponding scheduling routines will jump between each other.
+   corresponding scheduling routines will jump between each other
 4. Generate C-code for each function by walking their AST
