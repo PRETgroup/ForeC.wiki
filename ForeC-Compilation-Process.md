@@ -9,12 +9,13 @@ to the C-compiler.
 2. Construction of abstract syntax tree (AST) of ForeC source program and header file using `Bison`
 3. Semantic analysis: mostly recursive depth-first search (DFS) of AST
    1. Symbol table of variables, inputs, outputs, shared, typedefs, enums, labels, functions, threads
-   2. Computation of each thread's variable accesses (read/write). At each `par` statement, 
-      merge the variable access information of its threads together. Propagate access information up 
+   2. Computation of each thread's variable accesses (read/write). At each `par` statement, take the
+      union of the threads' variable accesses. Propagate variable accesses up 
       the thread hierarchy until the `main` thread is reached. If a variable is associated with
       multiple threads, then it is a shared variable
-   3. Fine-grained computation of shared accesses to determine necessity of combine functions.
-      A variable does not need a combine function if it never has parallel writers
+   3. Propagate knowledge of shared variables back down to all the (nested) `par1 statements to
+      determine the necessary handling of shared variable copying and combining.
+      A shared variable does not need a combine function if it never has parallel writers
       (sequential writers are inherently mutually exclusive)
    4. Check that all defined threads have a core allocation, and that all allocated threads have been defined
    5. Check for instantaneous loops. Conservatively evaluate the reaching of `pause` statements in 
