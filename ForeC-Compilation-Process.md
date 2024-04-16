@@ -1,7 +1,7 @@
 The ForeC compiler is focussed on generating C-code that is amenable to static timing analysis.
 The static thread schedule of a ForeC program is based on a total ordering of its threads.
-Each type of scheduling routine follows a general template, which is not optimised for 
-specific thread-to-core allocation or execution scenarios. The optimisation of C-code is left 
+Each type of scheduling routine follows a general template, which is instantiated core and 
+thread information. The optimisation of C-code is left 
 to the C-compiler.
 
 # Front-end
