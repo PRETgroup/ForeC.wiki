@@ -7,7 +7,7 @@
    * C and ASM comments demarcate functions, threads, and scheduling routines from each other
 5. Construction of control-flow graph (CFG) from AST
    * Resolve branch and jump targets to their corresponding basic blocks
-   * Duplicating and inlining functions to simplify the CFG traversal in later stages
+   * Duplicate and inline functions to simplify the CFG traversal in later stages
    * Compute the execution cost of each instruction, ignoring memory accesses
 
 # Middle-end
