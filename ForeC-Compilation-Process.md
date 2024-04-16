@@ -13,7 +13,7 @@ to the C-compiler.
       union of the threads' variable accesses. Propagate variable accesses up 
       the thread hierarchy until the `main` thread is reached. If a variable is associated with
       multiple threads, then it is a shared variable
-   3. Propagate knowledge of shared variables back down to all the (nested) `par1 statements to
+   3. Propagate knowledge of shared variables back down to all the (nested) `par` statements to
       determine the necessary handling of shared variable copying and combining.
       A shared variable does not need a combine function if it never has parallel writers
       (sequential writers are inherently mutually exclusive)
